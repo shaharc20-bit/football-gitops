@@ -96,7 +96,7 @@ spec:
       # so this short root step hands them to UID 10001 before the app starts.
       initContainers:
       - name: fix-permissions
-        image: "shaharc20/football:325a202"
+        image: "shaharc20/football:f7853c4"
         imagePullPolicy: IfNotPresent
         command: ["chown", "-R", "10001:10001", "/app/instance", "/app/app/static/uploads"]
         securityContext:
@@ -119,7 +119,7 @@ spec:
           subPath: uploads
       containers:
       - name: football
-        image: "shaharc20/football:325a202"
+        image: "shaharc20/football:f7853c4"
         imagePullPolicy: IfNotPresent
         securityContext:
           runAsUser: 10001
@@ -139,6 +139,10 @@ spec:
             secretKeyRef:
               name: postgres-credentials
               key: DATABASE_URL
+        envFrom:
+        - secretRef:
+            name: mail-credentials
+            optional: true
         resources:
           limits:
             cpu: 500m
